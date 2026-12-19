@@ -1,0 +1,73 @@
+# =====================================
+# Android Studio / IntelliJ
+# =====================================
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# =====================================
+# Gradle and Kotlin
+# =====================================
+.gradle/
+.kotlin/
+**/build/
+
+# =====================================
+# Local Machine Configuration
+# =====================================
+local.properties
+**/local.properties
+
+# =====================================
+# Generated Android Files
+# =====================================
+.externalNativeBuild/
+.cxx/
+captures/
+*.apk
+*.aab
+*.hprof
+
+# =====================================
+# Local Backend (DO NOT COMMIT)
+# =====================================
+backend/
+server/
+api-server/
+
+# Python artifacts
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# =====================================
+# Secrets and Credentials
+# =====================================
+.env
+.env.*
+!.env.example
+secrets.properties
+credentials.json
+*.jks
+*.keystore
+*.key
+
+# =====================================
+# Local Databases
+# =====================================
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# =====================================
+# Temporary and OS Files
+# =====================================
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.log
+*.tmp

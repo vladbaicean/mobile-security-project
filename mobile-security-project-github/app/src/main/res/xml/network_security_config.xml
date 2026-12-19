@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config>
+        <domain includeSubdomains="false">vladb.pythonanywhere.com</domain>
+        <pin-set expiration="2027-06-01">
+            <!-- Official cert of  vladb.pythonanywhere.com -->
+            <pin digest="SHA-256">ge5wmHDHlOuIiXkt15zoPSoFAKEI/IFOTFaagqKFpZo=</pin>
+            <!-- Backup cert: cert of the intermediate's CA — in this case `Let's Encrypt`-->
+            <pin digest="SHA-256">brzvtCELCIZUo4sD/qPX0ccRtPsd3DY6RfmxpOU9oB4=</pin>
+        </pin-set>
+    </domain-config>
+</network-security-config>
+<!--
+How to get sha of cert of vladb.pythonanywhere.com:
+
+openssl s_client -servername vladb.pythonanywhere.com -connect vladb.pythonanywhere.com:443 \
+  | openssl x509 -pubkey -noout \
+  | openssl pkey -pubin -outform der \
+  | openssl dgst -sha256 -binary \
+  | openssl enc -base64
+
+How to get intermediate's cert:
+
+1. Print the whole cert chain:
+openssl s_client -showcerts -servername vladb.pythonanywhere.com  -connect vladb.pythonanywhere.com:443 </dev/null \
+  | awk '/BEGIN CERT/,/END CERT/' > chain.pem
+
+2. Save the second one as intermediate.pem
+3. Print its sha:
+openssl x509 -in intermediate.pem -pubkey -noout \
+  | openssl pkey -pubin -outform der \
+  | openssl dgst -sha256 -binary \
+  | openssl enc -base64
+
+
+-->
